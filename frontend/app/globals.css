@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@layer base {
+  :root {
+    --cyber-cyan: #00d4ff;
+    --cyber-green: #00ff88;
+    --cyber-red: #ff3b3b;
+    --cyber-purple: #8b5cf6;
+    --cyber-yellow: #ffb800;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #07090f;
+    color: #e2e8f0;
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d1220;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a2540;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00d4ff40;
+  }
+}
+
+@layer components {
+  /* ── Glassmorphism card ─────────────────────────────────────── */
+  .glass-card {
+    @apply rounded-xl border border-cyber-border bg-cyber-surface/60 backdrop-blur-md;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .glass-card-glow {
+    @apply glass-card;
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(0, 212, 255, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  /* ── Cyber button ───────────────────────────────────────────── */
+  .btn-cyber {
+    @apply relative inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold
+           text-cyber-bg transition-all duration-200 select-none;
+    background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3), 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  .btn-cyber:hover {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+  }
+  .btn-cyber:active {
+    transform: translateY(0);
+  }
+  .btn-cyber:disabled {
+    @apply cursor-not-allowed opacity-50;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg border border-cyber-border px-4 py-2
+           text-sm font-medium text-cyber-text-dim transition-all duration-200
+           hover:border-cyber-cyan/40 hover:text-cyber-cyan;
+  }
+
+  /* ── Input ──────────────────────────────────────────────────── */
+  .cyber-input {
+    @apply w-full rounded-lg border border-cyber-border bg-cyber-bg/80 px-4 py-3
+           text-sm text-cyber-text placeholder-cyber-text-dim outline-none
+           transition-all duration-200 focus:border-cyber-cyan/50 focus:ring-1
+           focus:ring-cyber-cyan/20;
+  }
+
+  .cyber-textarea {
+    @apply cyber-input resize-none;
+  }
+
+  /* ── Status badges ──────────────────────────────────────────── */
+  .badge-pass {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cyber-green/30
+           bg-cyber-green-dim px-2.5 py-0.5 text-xs font-semibold text-cyber-green;
+  }
+  .badge-fail {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cyber-red/30
+           bg-cyber-red-dim px-2.5 py-0.5 text-xs font-semibold text-cyber-red;
+  }
+  .badge-error {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cyber-yellow/30
+           bg-cyber-yellow-dim px-2.5 py-0.5 text-xs font-semibold text-cyber-yellow;
+  }
+  .badge-running {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cyber-cyan/30
+           bg-cyber-cyan-dim px-2.5 py-0.5 text-xs font-semibold text-cyber-cyan;
+  }
+
+  /* ── Method badges ──────────────────────────────────────────── */
+  .method-get    { @apply rounded px-2 py-0.5 text-xs font-bold bg-blue-900/60 text-blue-300 border border-blue-700/40; }
+  .method-post   { @apply rounded px-2 py-0.5 text-xs font-bold bg-green-900/60 text-green-300 border border-green-700/40; }
+  .method-put    { @apply rounded px-2 py-0.5 text-xs font-bold bg-orange-900/60 text-orange-300 border border-orange-700/40; }
+  .method-delete { @apply rounded px-2 py-0.5 text-xs font-bold bg-red-900/60 text-red-300 border border-red-700/40; }
+  .method-patch  { @apply rounded px-2 py-0.5 text-xs font-bold bg-purple-900/60 text-purple-300 border border-purple-700/40; }
+
+  /* ── Severity badges ────────────────────────────────────────── */
+  .severity-critical { @apply rounded-full px-2.5 py-0.5 text-xs font-bold bg-red-950 text-red-400 border border-red-700/40; }
+  .severity-high     { @apply rounded-full px-2.5 py-0.5 text-xs font-bold bg-orange-950 text-orange-400 border border-orange-700/40; }
+  .severity-medium   { @apply rounded-full px-2.5 py-0.5 text-xs font-bold bg-yellow-950 text-yellow-400 border border-yellow-700/40; }
+  .severity-low      { @apply rounded-full px-2.5 py-0.5 text-xs font-bold bg-green-950 text-green-400 border border-green-700/40; }
+
+  /* ── Test type chips ────────────────────────────────────────── */
+  .type-positive { @apply rounded px-2 py-0.5 text-xs bg-cyber-green-dim text-cyber-green border border-cyber-green/20; }
+  .type-negative { @apply rounded px-2 py-0.5 text-xs bg-cyber-red-dim text-cyber-red border border-cyber-red/20; }
+  .type-edge     { @apply rounded px-2 py-0.5 text-xs bg-cyber-purple-dim text-cyber-purple border border-cyber-purple/20; }
+
+  /* ── Pulsing dot ────────────────────────────────────────────── */
+  .pulse-dot {
+    @apply relative inline-flex h-2.5 w-2.5;
+  }
+  .pulse-dot::before {
+    @apply absolute inline-flex h-full w-full rounded-full opacity-75;
+    content: "";
+    animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .pulse-dot-cyan::before  { @apply bg-cyber-cyan; }
+  .pulse-dot-green::before { @apply bg-cyber-green; }
+  .pulse-dot-red::before   { @apply bg-cyber-red; }
+
+  /* ── Code block ─────────────────────────────────────────────── */
+  .code-block {
+    @apply rounded-lg border border-cyber-border bg-black/60 p-4 font-mono text-xs
+           leading-relaxed text-green-300 overflow-x-auto;
+  }
+
+  /* ── Divider with label ─────────────────────────────────────── */
+  .cyber-divider {
+    @apply flex items-center gap-3 text-xs font-medium uppercase tracking-widest text-cyber-text-dim;
+  }
+  .cyber-divider::before,
+  .cyber-divider::after {
+    @apply flex-1 border-t border-cyber-border;
+    content: "";
+  }
+}
